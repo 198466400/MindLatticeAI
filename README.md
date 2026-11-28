@@ -300,7 +300,7 @@ asyncio.run(run_eval())
 
 ### Robotics Sandbox Dashboard
 
-The repository includes a standalone, browser-based navigation lab at `dashboard/index.html`. It animates illustrative A*, potential-field, and RRT* route evaluations across configurable 2D scenarios, with simulated safety constraints and run metrics. The dashboard is a front-end demo: it does not invoke the MindLatticeAI Python runtime, model physical robot dynamics, connect to hardware, or establish that a planner is safe to deploy.
+The repository includes a standalone, browser-based navigation lab at `dashboard/index.html`. It animates illustrative A*, potential-field, and RRT* route evaluations across configurable 2D scenarios, with simulated safety constraints, run metrics, and a Cognitive Triad review panel. The panel uses local deterministic checks only; decisions are ephemeral and it has no authentication, independent AI services, or server-side authorization. This front-end demo does not invoke the MindLatticeAI Python runtime, model physical robot dynamics, connect to hardware, or establish that a planner is safe to deploy. See `docs/architecture.md` for the open-source deployment profile and required production safety boundaries.
 
 Serve the dashboard from the repository root with:
 

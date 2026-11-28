@@ -246,11 +246,29 @@ The plugin manager invokes sync or async hooks.
 
 ## Human Authorization and Escalated Privileges
 
-The human operator remains the final decision-maker for routine experiments. Escalated privileges are granted only through an authenticated Administrator approval; the AI Overseer may recommend or request escalation but cannot grant it, change policy, or execute the requested action.
+The human operator remains the final decision-maker for routine experiments. Escalated privileges are granted only through authenticated Administrator approval; the AI Overseer may recommend or request escalation but cannot grant it, change policy, or execute the requested action. Approval is required for safety-policy or guardrail changes, privileged configuration updates, and results flagged for review. It is scoped to one action and configuration, enforced server-side, and recorded with the operator, approver, evidence, and outcome. A browser role selector is not authorization.
 
-Administrator approval is required for actions that exceed the operator's assigned permissions, including safety-policy changes, requests to weaken guardrails, privileged configuration updates, and acceptance of results flagged for review. Approval must be scoped to the specific action and configuration, recorded with the operator, approver, evidence, and outcome, and enforced by a trusted server-side authorization boundary. A browser-only role selector is not authorization.
+### Cognitive triad review model
 
-The independent Auditor verifies that the approval matches the request, evidence, and active policy. Disagreement or missing evidence blocks acceptance and requires human review. Administrator approval does not connect the simulator to hardware or override hard safety boundaries; the simulator remains isolated from robot control.
+The Operator supplies intent, hypothesis, and experiment design. The Overseer reviews risk and blind spots but has recommendation-only authority. The Auditor validates evidence coverage, provenance, assumptions, and policy compliance. These are distinct review responsibilities, not a consensus vote that can override the human gate. Missing evidence, contradictory findings, or a flagged risk blocks acceptance until a human resolves it. The Auditor must not share the Overseer's credentials, writable state, or execution tools.
+
+A consensus score is a transparent count of required checks that pass, not model confidence. Evidence coverage is the fraction of required, provenance-backed run fields present. A risk index is a versioned and empirically calibrated policy heuristic, never a safety guarantee. Confidence intervals are shown only when computed from an appropriate set of independent repeated trials; deterministic or single-run output must be labeled as not estimable. Keep unresolved disagreements as explicit records with their evidence and resolution, not hidden in an aggregate score.
+
+The current browser dashboard is an illustrative implementation: its Overseer and Auditor are local deterministic checks, its decisions are ephemeral, and it has no login, independent services, persistent evidence store, or authorization boundary. Its displayed metrics must not be represented as validated AI assessments, production approvals, or deployment safety evidence.
+
+### Open-source deployment profile
+
+A deployable version should use this trust-boundary sequence:
+
+1. An authenticated Operator submits a versioned, schema-validated experiment request to a server-side API.
+2. A policy service checks role, scope, quotas, and required approvals before dispatch. An Administrator approves privileged changes through a separate authenticated path; the API records the approval against the exact request hash.
+3. A disposable, non-root simulator runs with resource limits, no hardware credentials, and default-deny network egress. It receives only the validated experiment input and returns a bounded result artifact.
+4. The Overseer receives read-only run evidence and emits a versioned recommendation. A separate Auditor identity verifies the evidence manifest and policy trace without access to execution controls.
+5. The human decision and any required Administrator approval are appended to a tamper-evident audit record. A decision never dispatches commands to physical hardware in this project profile.
+
+Use least-privilege service identities, tenant-scoped authorization on every request, request and artifact size limits, timeouts, rate limits, structured input validation, and redaction of secrets and personal data. Do not expose credentials in prompts, client bundles, logs, example configs, or public test fixtures. Pin dependencies and publish an SBOM, license, provenance, and reproducible release instructions. Keep user-submitted traces private by default and document retention and deletion behavior before collecting them.
+
+Before any real-world use, require a separate threat model, security review, independent statistical validation, calibrated thresholds, hardware-in-the-loop testing, and supervised trials. Administrator approval cannot bypass non-overridable safety holds. The simulator must remain isolated from robot control; no UI or model output is itself an authorization to actuate hardware.
 
 ## Observability
 

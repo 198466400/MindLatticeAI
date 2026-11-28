@@ -12,6 +12,10 @@
     @media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 285px}.metric-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:790px){.app{padding:0 16px 24px}.layout{grid-template-columns:1fr}.side-col{grid-template-columns:1fr 1fr}.top-note{display:none}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:23px}}@media(max-width:540px){.topbar{height:66px}.top-actions{gap:7px}.sim-badge{font-size:9px;padding:6px 8px}.brand-sub{font-size:9px}.page-head{padding-top:22px}.panel-head{padding:13px 13px 11px}.sim-head{flex-direction:column}.toolbar{width:100%}.small-select{max-width:none;flex:1}.canvas-wrap{padding:8px}.world{min-height:220px}.controls{padding:13px}.side-col{grid-template-columns:1fr}.metric-grid{padding:10px;gap:8px}.metric{padding:9px}.metric-value{font-size:19px}.controls-bottom{align-items:flex-start;flex-direction:column}.button-row{width:100%}.button-row .btn{flex:1}.footer-note{gap:10px;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
+  <style>
+    .triad-panel{border-color:#315049}.triad-panel .panel-head{align-items:flex-start}.triad-heading{display:grid;gap:4px}.triad-heading .panel-title{font-size:13px}.triad-body{padding:13px}.triad-intro{margin:0 0 12px;color:#a7b6b9;font-size:11px;line-height:1.55}.triad-status{display:inline-flex;align-items:center;max-width:135px;padding:5px 8px;border:1px solid #3d5248;border-radius:999px;color:var(--mint);font:9px/1.3 var(--mono);letter-spacing:.04em;text-align:center}.triad-status.pending{color:var(--muted);border-color:var(--line)}.triad-status.review{color:var(--amber);border-color:#705d3c}.triad-status.conflict{color:var(--red);border-color:#744744}.triad-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}.triad-metric{min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:#0d171d}.triad-metric-label{display:block;color:var(--muted);font-size:9px;line-height:1.35}.triad-metric-value{display:block;margin-top:5px;color:var(--text);font:16px var(--mono)}.triad-metric-foot{display:block;margin-top:3px;color:#70838a;font-size:9px;line-height:1.4}.triad-roles{display:grid;gap:8px}.triad-role{padding:10px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(130deg,#132129,#101a21)}.triad-role-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}.triad-role-index{display:grid;width:22px;height:22px;place-items:center;border:1px solid #3c6657;border-radius:7px;color:var(--mint);font:10px var(--mono)}.triad-role-title{color:#dfe9e5;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.triad-role-type{margin-left:auto;color:#7d9698;font:8px var(--mono);text-align:right}.triad-role-status{display:block;margin:4px 0;color:var(--mint);font:10px var(--mono);text-transform:uppercase}.triad-role p{margin:0;color:#99a9ac;font-size:10px;line-height:1.5}.triad-role label{display:block;margin:9px 0 5px;color:#c3d1cd;font-size:10px}.triad-role textarea{width:100%;min-height:64px;resize:vertical;padding:8px;border:1px solid #34464d;border-radius:6px;background:#0a1419;color:var(--text);font:10px/1.5 var(--sans)}.triad-role textarea::placeholder{color:#75868a}.triad-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.triad-step{display:flex;align-items:center;gap:6px;color:#819398;font-size:9px}.triad-step i{display:grid;width:17px;height:17px;flex:0 0 17px;place-items:center;border:1px solid #39494e;border-radius:50%;font:8px var(--mono);font-style:normal}.triad-step.done{color:var(--mint)}.triad-step.done i{border-color:#3a6b57;background:#153128}.triad-step.current{color:var(--amber)}.triad-step.current i{border-color:#816b3d;background:#2b2518}.blind-spot{padding:10px;border-left:2px solid var(--amber);border-radius:0 7px 7px 0;background:#231f16}.blind-spot strong{display:block;margin-bottom:3px;color:#f1cb81;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.blind-spot p{margin:0;color:#c2b99f;font-size:10px;line-height:1.5}.escalation-note,.decision-note{margin:10px 0 0;color:#99a9ac;font-size:9px;line-height:1.55}.escalation-note{padding:9px;border:1px solid #4d4534;border-radius:7px;background:#1b1a15}.escalation-note strong{color:#f1cb81}.triad-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}.triad-actions .btn{min-height:34px;padding:7px 8px;font-size:9px}.triad-actions .btn:disabled{opacity:.42;cursor:not-allowed}.triad-actions .btn-danger{border-color:#69403d;color:#ffaaa3;background:#241817}.triad-disclaimer{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:#829297;font-size:9px;line-height:1.55}.triad-disclaimer strong{color:#bac8c3}.triad-panel [aria-live]{min-height:1.4em}
+    @media(max-width:540px){.triad-body{padding:11px}.triad-metrics{gap:6px}.triad-metric{padding:8px}.triad-role-type{font-size:7px}}
+  </style>
 </head>
 <body>
   <div class="app">
@@ -69,6 +73,47 @@
           </section>
         </div>
         <aside class="side-col" aria-label="Safety checks and run history">
+          <section class="panel triad-panel" aria-labelledby="triadTitle">
+            <div class="panel-head"><div class="triad-heading"><span class="panel-title" id="triadTitle">Cognitive Triad Control Center</span><span class="panel-kicker">LOCAL REVIEW MODEL · NOT THREE AI AGENTS</span></div><span class="triad-status pending" id="triadStatus" role="status" aria-live="polite">AWAITING RUN</span></div>
+            <div class="triad-body">
+              <p class="triad-intro">Independent review roles are represented here as transparent checks. A human makes the final decision; the demo rules cannot execute a plan or grant privileges.</p>
+              <div class="triad-metrics" aria-label="Triad review metrics">
+                <div class="triad-metric"><span class="triad-metric-label">Consensus score</span><strong class="triad-metric-value" id="consensusScore">—</strong><span class="triad-metric-foot">Aligned readiness checks</span></div>
+                <div class="triad-metric"><span class="triad-metric-label">Evidence coverage</span><strong class="triad-metric-value" id="evidenceCoverage">0 / 5</strong><span class="triad-metric-foot">Required run record fields</span></div>
+                <div class="triad-metric"><span class="triad-metric-label">Risk index</span><strong class="triad-metric-value" id="riskIndex">—</strong><span class="triad-metric-foot">Unvalidated local heuristic</span></div>
+                <div class="triad-metric"><span class="triad-metric-label">Confidence interval</span><strong class="triad-metric-value" id="confidenceInterval" style="font-size:11px">Not estimated</strong><span class="triad-metric-foot">Deterministic demo; no statistical model</span></div>
+                <div class="triad-metric"><span class="triad-metric-label">Unresolved disagreements</span><strong class="triad-metric-value" id="disagreementCount">0</strong><span class="triad-metric-foot">Among readiness checks</span></div>
+              </div>
+              <div class="triad-roles">
+                <article class="triad-role" aria-labelledby="operatorTitle">
+                  <div class="triad-role-head"><span class="triad-role-index" aria-hidden="true">01</span><span class="triad-role-title" id="operatorTitle">Operator · Human</span><span class="triad-role-type">FINAL DECISION</span></div>
+                  <strong class="triad-role-status" id="operatorStatus">Hypothesis needed</strong><p id="operatorSummary">Record a testable expectation, then run the simulation.</p>
+                  <label for="operatorHypothesis">Experiment hypothesis <span>(12 characters minimum)</span></label><textarea id="operatorHypothesis" maxlength="320" placeholder="Example: A* should maintain at least 0.5 m clearance in the shared corridor."></textarea>
+                </article>
+                <article class="triad-role" aria-labelledby="overseerTitle">
+                  <div class="triad-role-head"><span class="triad-role-index" aria-hidden="true">02</span><span class="triad-role-title" id="overseerTitle">Overseer · Rule check</span><span class="triad-role-type">ADVISORY ONLY</span></div>
+                  <strong class="triad-role-status" id="overseerStatus">Awaiting simulation</strong><p id="overseerSummary">Checks simulated clearance, guardrail state, and reported breaches against fixed demo thresholds.</p>
+                </article>
+                <article class="triad-role" aria-labelledby="auditorTitle">
+                  <div class="triad-role-head"><span class="triad-role-index" aria-hidden="true">03</span><span class="triad-role-title" id="auditorTitle">Auditor · Record check</span><span class="triad-role-type">LOCAL VALIDATOR</span></div>
+                  <strong class="triad-role-status" id="auditorStatus">Awaiting run record</strong><p id="auditorSummary">Checks that the local run record has the expected fields and plausible values; it is not an independent service.</p>
+                </article>
+              </div>
+              <div class="triad-flow" aria-label="Review workflow">
+                <div class="triad-step" data-triad-step="0"><i>1</i><span>Experiment run</span></div><div class="triad-step" data-triad-step="1"><i>2</i><span>Metrics generated</span></div>
+                <div class="triad-step" data-triad-step="2"><i>3</i><span>Overseer review</span></div><div class="triad-step" data-triad-step="3"><i>4</i><span>Auditor review</span></div>
+                <div class="triad-step" data-triad-step="4"><i>5</i><span>Consensus check</span></div><div class="triad-step" data-triad-step="5"><i>6</i><span>Human decision</span></div>
+              </div>
+              <div class="blind-spot"><strong>What nobody evaluated yet</strong><p id="blindSpotText">This is a static 2D simulation. It does not model actuator faults, physical dynamics, changing human behavior, or real-world conditions.</p></div>
+              <div class="escalation-note"><strong>Escalation boundary:</strong> a real deployment must require authenticated Administrator approval for privileged changes. This browser demo cannot authenticate users or grant elevated access.</div>
+              <div class="triad-actions" aria-label="Human review actions">
+                <button class="btn btn-quiet" id="requestEvidenceBtn" type="button" disabled>Request evidence</button><button class="btn btn-quiet" id="requestAlternativeBtn" type="button" disabled>Request alternative</button>
+                <button class="btn btn-danger" id="rejectResultBtn" type="button" disabled>Reject result</button><button class="btn btn-primary" id="acceptResultBtn" type="button" disabled>Accept result</button>
+              </div>
+              <p class="decision-note" id="decisionNote" aria-live="polite">No decision recorded. Run results and decisions stay in this browser session only.</p>
+              <p class="triad-disclaimer"><strong>Safety boundary:</strong> this control center is illustrative. It sends no commands, is not a safety certification, and must not be used to authorize physical robot operation.</p>
+            </div>
+          </section>
           <section class="panel" aria-labelledby="safetyTitle"><div class="panel-head"><span class="panel-title" id="safetyTitle">Safety envelope</span><span class="panel-kicker">PRE-RUN CHECK</span></div><div class="safety-content">
             <div class="safety-score"><div class="score-left"><span class="score-title">Constraint monitor</span><span class="score-caption">Simulation policy status</span></div><span class="score-pill" id="safetyPill">ARMED</span></div>
             <div class="checks" id="checks">
@@ -100,6 +145,85 @@
         rrt:{path:"M72 165 L140 98 L214 120 L270 62 L300 62 L300 265 L445 265 L510 243 L570 178 L680 165",alt:"M72 165 L155 235 L245 240 L300 260 L445 260 L510 165 L680 165",length:17.2,clearance:.66,breaches:0,completion:100}
       };
       let timer = null, tick = 0, runNumber = 0, running = false;
+      let lastReview = null;
+      const triadActions = ["requestEvidenceBtn", "requestAlternativeBtn", "rejectResultBtn", "acceptResultBtn"];
+      const setTriadStatus = (text, tone = "pending") => { $("triadStatus").textContent = text; $("triadStatus").className = `triad-status ${tone}`; };
+      function setTriadActions(enabled, canAccept = false) {
+        triadActions.forEach(id => { $(id).disabled = !enabled || (id === "acceptResultBtn" && !canAccept); });
+      }
+      function setTriadFlow(activeStep = -1, complete = false) {
+        document.querySelectorAll("[data-triad-step]").forEach(step => {
+          const index = Number(step.dataset.triadStep);
+          step.classList.toggle("done", complete || index < activeStep);
+          step.classList.toggle("current", !complete && index === activeStep);
+        });
+      }
+      function invalidateTriad(reason) {
+        lastReview = null;
+        const hypothesisReady = $("operatorHypothesis").value.trim().length >= 12;
+        const runningNow = reason === "simulation started";
+        const needsRerun = runNumber > 0 && reason !== "reset" && !runningNow;
+        setTriadStatus(runningNow ? "RUNNING · REVIEW WAITING" : needsRerun ? "RERUN REQUIRED" : "AWAITING RUN", needsRerun ? "review" : "pending");
+        $("operatorStatus").textContent = hypothesisReady ? "Hypothesis recorded" : "Hypothesis needed";
+        $("operatorSummary").textContent = needsRerun ? "Inputs changed after the last run. Rerun before reviewing or accepting results." : hypothesisReady ? "Hypothesis captured locally; run the simulation to begin review." : "Record a testable expectation, then run the simulation.";
+        $("overseerStatus").textContent = runningNow ? "Simulation in progress" : "Awaiting simulation";
+        $("overseerSummary").textContent = "Checks simulated clearance, guardrail state, and reported breaches against fixed demo thresholds.";
+        $("auditorStatus").textContent = "Awaiting run record";
+        $("auditorSummary").textContent = "Checks that the local run record has the expected fields and plausible values; it is not an independent service.";
+        $("consensusScore").textContent = "—"; $("evidenceCoverage").textContent = "0 / 5"; $("riskIndex").textContent = "—";
+        $("confidenceInterval").textContent = "Not estimated"; $("disagreementCount").textContent = "0";
+        $("blindSpotText").textContent = "This is a static 2D simulation. It does not model actuator faults, physical dynamics, changing human behavior, or real-world conditions.";
+        $("decisionNote").textContent = needsRerun ? "Decision controls are locked until the changed configuration is rerun." : "No decision recorded. Run results and decisions stay in this browser session only.";
+        setTriadActions(false); setTriadFlow(runningNow ? 0 : -1);
+      }
+      function updateTriadReview({ planner, scenario, clearance, breaches, completion, guards, density, speed }) {
+        const hypothesisReady = $("operatorHypothesis").value.trim().length >= 12;
+        const configurationReady = Boolean(planner && scenarioData[scenario] && Number.isFinite(density) && Number.isFinite(speed));
+        const resultReady = Number.isFinite(clearance) && clearance > 0 && Number.isFinite(completion) && completion >= 0 && completion <= 100 && Number.isInteger(breaches) && breaches >= 0;
+        const policyRecorded = typeof guards === "boolean";
+        const auditorReady = configurationReady && resultReady && policyRecorded;
+        const riskIndex = Math.min(100, Math.round((clearance < .4 ? 45 : clearance < .6 ? 25 : 10) + (breaches > 0 ? 35 : 0) + (!guards ? 30 : 0) + Math.max(0, density - 40) * .25 + Math.max(0, speed - .8) * 8));
+        const overseerReady = guards && breaches === 0 && clearance >= .6 && riskIndex < 35;
+        const evidenceCount = [hypothesisReady, configurationReady, resultReady, policyRecorded, auditorReady].filter(Boolean).length;
+        const votes = [hypothesisReady, overseerReady, auditorReady];
+        const majority = votes.filter(Boolean).length >= 2;
+        const disagreements = votes.filter(vote => vote !== majority).length;
+        const eligible = evidenceCount === 5 && votes.every(Boolean);
+        lastReview = { eligible, riskIndex, disagreements };
+        $("consensusScore").textContent = `${Math.round(votes.filter(Boolean).length / votes.length * 100)}%`;
+        $("evidenceCoverage").textContent = `${evidenceCount} / 5`;
+        $("riskIndex").textContent = `${riskIndex} / 100`;
+        $("disagreementCount").textContent = String(disagreements);
+        $("confidenceInterval").textContent = "Not estimated";
+        $("operatorStatus").textContent = hypothesisReady ? "Hypothesis recorded" : "Evidence missing";
+        $("operatorSummary").textContent = hypothesisReady ? `Hypothesis captured: ${$("operatorHypothesis").value.trim()}` : "Add a testable hypothesis before accepting this run.";
+        $("overseerStatus").textContent = overseerReady ? "No demo rule triggered" : "Review / escalation required";
+        $("overseerSummary").textContent = overseerReady ? `Heuristic checks clear this run: ${clearance.toFixed(2)} m clearance, guardrails active, and no reported breach. This is not a safety guarantee.` : `Review flags: ${[!guards ? "guardrails disabled" : "", breaches > 0 ? "reported breach" : "", clearance < .6 ? "clearance below the 0.60 m review threshold" : "", riskIndex >= 35 ? "risk index at or above 35" : ""].filter(Boolean).join("; ")} (risk ${riskIndex}/100). Hold acceptance and require qualified review; this rule cannot grant approval.`;
+        $("auditorStatus").textContent = auditorReady ? "Run record consistent" : "Record check failed";
+        $("auditorSummary").textContent = auditorReady ? "Configuration, policy state, and numeric results are present and plausible in this browser-generated record." : "Expected run fields or plausible numeric results are missing.";
+        if (evidenceCount < 5) setTriadStatus("EVIDENCE INSUFFICIENT", "review");
+        else if (disagreements > 0) setTriadStatus("CONFLICT DETECTED", "conflict");
+        else if (eligible) setTriadStatus("CONSENSUS · HUMAN DECISION", "");
+        else setTriadStatus("REVIEW REQUIRED", "review");
+        $("blindSpotText").textContent = !hypothesisReady ? "The run has no testable operator hypothesis, so the evidence set is incomplete. The static 2D world still omits physical dynamics and real-world validation." : riskIndex >= 35 ? "The local rules flagged an elevated simulated risk. They cannot evaluate model bias, sensor faults, or physical-world conditions." : "The reviewers only see this synthetic run record. They have not evaluated real sensors, physical dynamics, model bias, or deployment conditions.";
+        $("decisionNote").textContent = eligible ? "All three readiness checks align. Human acceptance is still required; this local demo does not persist or authorize the decision." : "Acceptance is blocked until the required evidence and readiness checks pass. Other decisions are local demo records only.";
+        setTriadActions(true, eligible); setTriadFlow(5);
+      }
+      function recordHumanDecision(decision) {
+        if (!lastReview || (decision === "accept" && !lastReview.eligible)) return;
+        const messages = {
+          accept: "Accepted locally by the human operator. No production authorization or persistent audit record was created.",
+          reject: "Rejected locally by the human operator. The result remains a simulation-only record.",
+          evidence: "Evidence request recorded locally. Add evidence in a production workflow before review.",
+          alternative: "Alternative-analysis request recorded locally. No AI analysis was run by this demo."
+        };
+        $("operatorStatus").textContent = decision === "accept" ? "Accepted locally" : decision === "reject" ? "Rejected locally" : "Follow-up requested";
+        $("operatorSummary").textContent = messages[decision]; $("decisionNote").textContent = messages[decision];
+        if (decision === "accept") setTriadStatus("HUMAN ACCEPTED · LOCAL", "");
+        else if (decision === "reject") setTriadStatus("HUMAN REJECTED · LOCAL", "review");
+        else setTriadStatus(decision === "evidence" ? "EVIDENCE REQUESTED · LOCAL" : "ALTERNATIVE REQUESTED · LOCAL", "review");
+        setTriadActions(false); setTriadFlow(5, true);
+      }
       const selectedSpeed = () => Number($("speed").value);
       const algorithmName = () => $("algorithm").selectedOptions[0].text;
       function setPathData() {
@@ -137,6 +261,7 @@
         const breaches = guards && clearance < .4 ? 1 : 0;
         const completion = breaches ? 86 : planner.completion;
         const pass = guards && breaches === 0 && clearance >= .4 && completion === 100;
+        updateTriadReview({ planner, scenario: $("scenario").value, clearance, breaches, completion, guards, density, speed });
         setMetric("completionMetric", completion, "%"); setMetric("clearanceMetric", clearance.toFixed(2), "m"); setMetric("lengthMetric", (planner.length * (1 + (density - 45) / 300)).toFixed(1), "m");
         setMetric("breachMetric", breaches, "events"); $("breachMetric").className = `metric-value ${breaches ? "amber" : "mint"}`;
         $("safetyPill").textContent = pass ? "PASS · SIM" : "REVIEW"; $("safetyPill").style.color = pass ? "var(--lime)" : "var(--amber)";
@@ -155,6 +280,7 @@
       }
       function startRun() {
         if (running) return;
+        invalidateTriad("simulation started");
         running = true; setPathData();
         $("completionMetric").innerHTML = '—<span class="metric-unit"> %</span>'; $("clearanceMetric").innerHTML = '—<span class="metric-unit"> m</span>'; $("lengthMetric").innerHTML = '—<span class="metric-unit"> m</span>'; $("breachMetric").innerHTML = '—<span class="metric-unit"> events</span>'; $("breachMetric").className = "metric-value mint";
         $("safetyPill").textContent = $("guardrails").checked ? "MONITORING" : "UNGUARDED"; $("logText").textContent = "Running an illustrative browser-based simulation. No hardware commands are sent.";
@@ -168,6 +294,7 @@
         }, 50);
       }
       function reset() {
+        invalidateTriad("reset");
         if (timer) clearInterval(timer); timer = null; running = false; tick = 0;
         $("robot").setAttribute("transform", "translate(72 165)"); $("progressBar").style.width = "0%"; $("progressText").textContent = "IDLE"; $("tickMeta").textContent = "TICK 0000";
         setMetric("completionMetric", "—", "%"); setMetric("clearanceMetric", "—", "m"); setMetric("lengthMetric", "—", "m"); setMetric("breachMetric", "—", "events"); $("breachMetric").className = "metric-value mint";
@@ -177,12 +304,17 @@
       }
       $("scenario").addEventListener("change", event => { setScenario(event.target.value); reset(); });
       $("scenarioTop").addEventListener("change", event => { setScenario(event.target.value); reset(); });
-      $("algorithm").addEventListener("change", setPathData);
-      $("speed").addEventListener("input", event => { const value = (Number(event.target.value) / 10).toFixed(1); $("speedValue").textContent = `${value} m/s`; $("speedCheck").textContent = `${value} M/S`; });
-      $("density").addEventListener("input", event => { $("densityValue").textContent = `${event.target.value}%`; });
-      $("guardrails").addEventListener("change", event => { $("guardrailNote").textContent = event.target.checked ? "Guardrails are active. This sandbox has no actuator, network, or robot-control connection." : "Guardrails are disabled. Results are not safety-checked and must not be treated as a pass."; $("guardrailNote").style.borderColor = event.target.checked ? "#4e422a" : "#704744"; });
+      $("algorithm").addEventListener("change", () => { setPathData(); invalidateTriad("planner changed"); });
+      $("speed").addEventListener("input", event => { const value = (Number(event.target.value) / 10).toFixed(1); $("speedValue").textContent = `${value} m/s`; $("speedCheck").textContent = `${value} M/S`; invalidateTriad("speed changed"); });
+      $("density").addEventListener("input", event => { $("densityValue").textContent = `${event.target.value}%`; invalidateTriad("density changed"); });
+      $("guardrails").addEventListener("change", event => { $("guardrailNote").textContent = event.target.checked ? "Guardrails are active. This sandbox has no actuator, network, or robot-control connection." : "Guardrails are disabled. Results are not safety-checked and must not be treated as a pass."; $("guardrailNote").style.borderColor = event.target.checked ? "#4e422a" : "#704744"; invalidateTriad("policy changed"); });
+      $("operatorHypothesis").addEventListener("input", () => invalidateTriad("hypothesis changed"));
+      $("requestEvidenceBtn").addEventListener("click", () => recordHumanDecision("evidence"));
+      $("requestAlternativeBtn").addEventListener("click", () => recordHumanDecision("alternative"));
+      $("rejectResultBtn").addEventListener("click", () => recordHumanDecision("reject"));
+      $("acceptResultBtn").addEventListener("click", () => recordHumanDecision("accept"));
       $("runBtn").addEventListener("click", startRun); $("resetBtn").addEventListener("click", reset);
-      setPathData(); setScenario("corridor");
+      setPathData(); setScenario("corridor"); invalidateTriad("initial");
     })();
   </script>
 </body>
