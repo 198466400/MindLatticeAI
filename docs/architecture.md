@@ -244,6 +244,14 @@ after_learn()
 
 The plugin manager invokes sync or async hooks.
 
+## Human Authorization and Escalated Privileges
+
+The human operator remains the final decision-maker for routine experiments. Escalated privileges are granted only through an authenticated Administrator approval; the AI Overseer may recommend or request escalation but cannot grant it, change policy, or execute the requested action.
+
+Administrator approval is required for actions that exceed the operator's assigned permissions, including safety-policy changes, requests to weaken guardrails, privileged configuration updates, and acceptance of results flagged for review. Approval must be scoped to the specific action and configuration, recorded with the operator, approver, evidence, and outcome, and enforced by a trusted server-side authorization boundary. A browser-only role selector is not authorization.
+
+The independent Auditor verifies that the approval matches the request, evidence, and active policy. Disagreement or missing evidence blocks acceptance and requires human review. Administrator approval does not connect the simulator to hardware or override hard safety boundaries; the simulator remains isolated from robot control.
+
 ## Observability
 
 The telemetry system captures:
