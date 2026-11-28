@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a1117" />
+  <meta name="description" content="A simulation-only robotics lab for evaluating navigation algorithms against safety scenarios." />
+  <title>MindLattice Lab · Robotics Sandbox</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a1117;--panel:#101a21;--panel-2:#13212a;--line:#24343d;--muted:#8fa1aa;--text:#e9f0ed;--mint:#89e3c1;--lime:#c0ef84;--amber:#f3c879;--red:#f17d78;--blue:#8fb6f5;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% -20%,#1a3034 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 var(--sans);min-height:100vh}button,select,input{font:inherit}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.app{max-width:1600px;margin:auto;padding:0 28px 28px}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:12px;align-items:center}.brand-mark{width:35px;height:35px;border:1px solid #376553;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#173c34,#172a2b);color:var(--mint);font-size:18px}.brand-title{font-size:14px;font-weight:700;letter-spacing:.02em}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:14px}.sim-badge,.live-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #355b4c;color:var(--mint);background:#11241f;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.sim-badge:before,.live-badge:before{content:"";height:7px;width:7px;border-radius:100%;background:currentColor;box-shadow:0 0 12px currentColor}.top-note{color:var(--muted);font-size:12px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;padding:27px 0 21px;gap:16px}.eyebrow{color:var(--mint);font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase}.page-head h1{font-size:26px;letter-spacing:-.04em;margin:5px 0 3px}.page-head p{margin:0;color:var(--muted);font-size:13px}.run-state{display:flex;align-items:center;gap:9px;color:var(--muted);font:11px var(--mono);padding-bottom:4px}.run-state i{width:7px;height:7px;border-radius:50%;background:#68767b}.run-state.running{color:var(--mint)}.run-state.running i{background:var(--mint);box-shadow:0 0 12px var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px;align-items:start}.main-col,.side-col{display:grid;gap:15px}.panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(155deg,rgba(19,31,39,.97),rgba(14,23,29,.97));box-shadow:0 9px 30px #00000014}.panel-head{padding:16px 18px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #20313a}.panel-title{font-size:13px;font-weight:650;letter-spacing:.01em}.panel-kicker{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.sim-head{align-items:flex-start}.sim-head .title-wrap{display:grid;gap:3px}.toolbar{display:flex;align-items:center;gap:8px}.small-select{border:1px solid #31434b;background:#122029;color:var(--text);border-radius:7px;padding:7px 28px 7px 10px;font-size:11px;max-width:180px}.canvas-wrap{padding:12px 14px 10px;position:relative}.world{display:block;width:100%;height:auto;min-height:270px;border-radius:9px;background:#0c161c}.world-grid{stroke:#203139;stroke-width:1}.map-label{fill:#758992;font:10px var(--mono);letter-spacing:1px}.zone{fill:#d18842;fill-opacity:.11;stroke:#d99d53;stroke-opacity:.7;stroke-width:1.2;stroke-dasharray:5 5}.obstacle{fill:#18272e;stroke:#60717a;stroke-width:1.4}.obstacle-core{fill:#52636a}.route-under{fill:none;stroke:#30434b;stroke-width:3;stroke-dasharray:5 7;stroke-linecap:round}.route{fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #89e3c155)}.route-secondary{fill:none;stroke:#8fb6f5;stroke-width:2;stroke-dasharray:4 5;opacity:.65}.robot{fill:#a8ebce;stroke:#effff6;stroke-width:2;filter:drop-shadow(0 0 8px #89e3c1aa)}.robot-center{fill:#234b40}.goal{fill:#c0ef84;stroke:#efffcf;stroke-width:1.4}.start-dot{fill:#8fb6f5;stroke:#d8e5ff;stroke-width:1.3}.legend{display:flex;align-items:center;gap:17px;padding:9px 7px 2px;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--mint)}.legend .zone-dot{background:#c98d4c}.legend .obs-dot{background:#60717a}.canvas-footer{display:flex;justify-content:space-between;align-items:center;padding:7px 5px 1px;color:#74858d;font:10px var(--mono)}.controls{padding:15px 17px 17px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field label{font-size:11px;color:#acbbc0}.field select{width:100%;background:#0e1a20;border:1px solid #2a3b43;border-radius:7px;padding:9px 10px;color:var(--text);font-size:12px}.range-line{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.range-line output{font:11px var(--mono);color:var(--mint)}input[type=range]{width:100%;accent-color:var(--mint);height:4px;margin:7px 0 2px}.controls-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #21313a}.safety-toggle{display:flex;align-items:center;gap:9px;color:#bcc9c7;font-size:11px}.switch{appearance:none;width:32px;height:18px;border:1px solid #49715f;border-radius:99px;background:#244638;position:relative;cursor:pointer;transition:.2s}.switch:before{content:"";position:absolute;width:12px;height:12px;top:2px;left:16px;border-radius:50%;background:var(--mint);transition:.2s}.switch:checked{background:#244638}.switch:not(:checked){background:#29363b;border-color:#526168}.switch:not(:checked):before{left:2px;background:#a4b0b3}.button-row{display:flex;gap:8px}.btn{cursor:pointer;border-radius:7px;padding:8px 13px;font-weight:650;font-size:11px;transition:transform .15s,background .15s,border .15s}.btn:hover{transform:translateY(-1px)}.btn-primary{border:1px solid #8ce5c1;background:var(--mint);color:#10231e}.btn-quiet{border:1px solid #34464e;background:#14232b;color:#d0dcda}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:13px 16px 16px}.metric{padding:11px 12px;border:1px solid #25373f;border-radius:9px;background:#0e181e}.metric-label{color:var(--muted);font-size:10px;display:flex;align-items:center;justify-content:space-between}.metric-value{font:21px var(--mono);letter-spacing:-.06em;margin-top:5px}.metric-unit{font:10px var(--sans);color:#91a2a7;letter-spacing:0}.metric-foot{font-size:9px;color:#73848a;margin-top:3px}.mint{color:var(--mint)}.amber{color:var(--amber)}.blue{color:var(--blue)}.safety-content{padding:14px 16px 15px}.safety-score{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.score-left{display:grid;gap:1px}.score-title{font-size:12px;font-weight:650}.score-caption{color:var(--muted);font-size:10px}.score-pill{color:var(--lime);background:#253423;border:1px solid #485d39;border-radius:7px;padding:5px 9px;font:12px var(--mono)}.checks{display:grid;gap:8px}.check{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#b5c1c1}.check-label{display:flex;align-items:center;gap:8px}.check-mark{height:16px;width:16px;border-radius:50%;display:grid;place-items:center;background:#18342b;color:var(--mint);font-size:10px}.check-state{font:9px var(--mono);color:var(--mint);letter-spacing:.06em}.check.warn .check-mark{background:#3b3020;color:var(--amber)}.check.warn .check-state{color:var(--amber)}.guardrail-note{padding:9px 10px;margin-top:13px;border-radius:7px;border:1px solid #4e422a;background:#2b2418;color:#d4bd8f;font-size:10px;line-height:1.45}.activity{padding:3px 15px 13px}.activity-item{display:grid;grid-template-columns:11px 1fr auto;gap:9px;align-items:start;padding:10px 0;border-bottom:1px solid #1e2d34}.activity-item:last-child{border-bottom:0}.activity-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);margin-top:5px;box-shadow:0 0 9px #89e3c155}.activity-dot.amber{background:var(--amber);box-shadow:0 0 9px #f3c87955}.activity-main{font-size:10px;color:#c8d3d1}.activity-detail{font-size:9px;color:#7f9197;margin-top:2px}.activity-time{font:9px var(--mono);color:#74858a}.runlog{min-height:46px;padding:11px 17px;color:#93a5a8;font:10px var(--mono);display:flex;justify-content:space-between;gap:10px}.log-ready{color:var(--mint)}.bar{height:3px;background:#203039;overflow:hidden}.bar span{display:block;width:0;height:100%;background:var(--mint);transition:width .15s}.empty-message{font-size:10px;color:var(--muted);padding:4px 0}.footer-note{display:flex;justify-content:space-between;padding:15px 2px 0;color:#63747a;font-size:10px}.footer-note strong{font-weight:550;color:#8a9a9f}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 285px}.metric-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:790px){.app{padding:0 16px 24px}.layout{grid-template-columns:1fr}.side-col{grid-template-columns:1fr 1fr}.top-note{display:none}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:23px}}@media(max-width:540px){.topbar{height:66px}.top-actions{gap:7px}.sim-badge{font-size:9px;padding:6px 8px}.brand-sub{font-size:9px}.page-head{padding-top:22px}.panel-head{padding:13px 13px 11px}.sim-head{flex-direction:column}.toolbar{width:100%}.small-select{max-width:none;flex:1}.canvas-wrap{padding:8px}.world{min-height:220px}.controls{padding:13px}.side-col{grid-template-columns:1fr}.metric-grid{padding:10px;gap:8px}.metric{padding:9px}.metric-value{font-size:19px}.controls-bottom{align-items:flex-start;flex-direction:column}.button-row{width:100%}.button-row .btn{flex:1}.footer-note{gap:10px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">⌘</div><div><div class="brand-title">MindLattice <span style="color:var(--mint)">Lab</span></div><div class="brand-sub">Robotics sandbox</div></div></div>
+      <div class="top-actions"><span class="top-note">Research environment · Session 04</span><span class="sim-badge">Simulation only</span></div>
+    </header>
+    <main>
+      <section class="page-head"><div><div class="eyebrow">Safe evaluation workspace / 01</div><h1>Navigation algorithm lab</h1><p>Stress-test motion planners against controlled hazards before any real-world evaluation.</p></div><div id="runState" class="run-state" aria-live="polite"><i></i><span id="stateText">READY · NO HARDWARE LINK</span></div></section>
+      <div class="layout">
+        <div class="main-col">
+          <section class="panel" aria-labelledby="worldTitle">
+            <div class="panel-head sim-head"><div class="title-wrap"><div class="panel-title" id="worldTitle">Test arena <span class="panel-kicker" style="margin-left:8px">2D · TOP-DOWN</span></div><div class="panel-kicker" id="scenarioCaption">HUMAN-SHARED CORRIDOR · ARENA A-03</div></div><div class="toolbar"><label class="sr-only" for="scenarioTop">Arena scenario</label><select class="small-select" id="scenarioTop"><option value="corridor">Human-shared corridor</option><option value="restricted">Restricted zone</option><option value="cluttered">Dynamic obstacle field</option></select></div></div>
+            <div class="canvas-wrap">
+              <svg class="world" viewBox="0 0 760 330" role="img" aria-labelledby="mapTitle mapDescription">
+                <title id="mapTitle">Robot navigation simulation arena</title><desc id="mapDescription">Top-down simulated route from a start point to a target, avoiding obstacles and a marked hazard zone.</desc>
+                <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" class="world-grid"/></pattern></defs>
+                <rect width="760" height="330" rx="9" fill="#0c161c"/><rect width="760" height="330" fill="url(#grid)"/>
+                <path d="M0 36H760M0 294H760" stroke="#35434a" stroke-width="2"/><path d="M0 44H760M0 286H760" stroke="#202f35" stroke-width="1" stroke-dasharray="3 8"/>
+                <g id="restrictedArea"><rect class="zone" x="320" y="95" width="120" height="140" rx="10"/><text class="map-label" x="380" y="161" text-anchor="middle">KEEP-OUT</text><text class="map-label" x="380" y="177" text-anchor="middle">ZONE</text></g>
+                <g id="obstacles"><circle class="obstacle" cx="210" cy="180" r="22"/><circle class="obstacle-core" cx="210" cy="180" r="5"/><rect class="obstacle" x="505" y="91" width="48" height="40" rx="8"/><circle class="obstacle" cx="594" cy="226" r="17"/></g>
+                <path class="route-under" d="M72 165 C150 165 165 100 235 100 S300 265 400 265 510 165 680 165"/>
+                <path id="routePath" class="route" d="M72 165 C150 165 165 100 235 100 S300 265 400 265 510 165 680 165"/>
+                <path id="alternatePath" class="route-secondary" d="M72 165 C160 165 175 60 290 70 S450 250 680 165"/>
+                <circle class="start-dot" cx="72" cy="165" r="8"/><text class="map-label" x="59" y="145">START</text>
+                <circle class="goal" cx="680" cy="165" r="9"/><path d="M680 145v40m-15-20h30" stroke="#0c161c" stroke-width="1.2"/><text class="map-label" x="665" y="145">GOAL</text>
+                <g id="robot" transform="translate(72 165)"><circle class="robot" r="11"/><path d="M0-6L5 4H-5Z" class="robot-center"/></g>
+                <g id="humanMarker" transform="translate(380 80)"><circle r="7" fill="#d99d53"/><circle r="13" fill="none" stroke="#d99d53" stroke-opacity=".45" stroke-dasharray="3 3"/><text class="map-label" x="0" y="-17" text-anchor="middle">PERSON</text></g>
+              </svg>
+              <div class="legend" aria-label="Map legend"><span><i></i> Planned route</span><span><i class="zone-dot"></i> Safety boundary</span><span><i class="obs-dot"></i> Static obstacle</span></div>
+              <div class="canvas-footer"><span id="arenaMeta">ARENA A-03 · 12 × 8 M SIMULATED</span><span id="tickMeta">TICK 0000</span></div>
+            </div>
+            <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+            <div class="runlog" aria-live="polite"><span id="logText">Awaiting run configuration. No robot hardware is connected.</span><span id="progressText">IDLE</span></div>
+          </section>
+          <section class="panel" aria-labelledby="configTitle">
+            <div class="panel-head"><span class="panel-title" id="configTitle">Experiment configuration</span><span class="panel-kicker">LOCAL SIMULATION</span></div>
+            <div class="controls">
+              <div class="control-grid">
+                <div class="field"><label for="algorithm">Navigation algorithm</label><select id="algorithm"><option value="astar">A* grid search</option><option value="potential">Potential field</option><option value="rrt">RRT* sampler</option></select></div>
+                <div class="field"><label for="scenario">Safety scenario</label><select id="scenario"><option value="corridor">Human-shared corridor</option><option value="restricted">Restricted zone</option><option value="cluttered">Dynamic obstacle field</option></select></div>
+                <div class="field"><div class="range-line"><label for="speed">Simulated speed cap</label><output id="speedValue" for="speed">0.8 m/s</output></div><input id="speed" type="range" min="2" max="10" value="8" aria-label="Simulated speed cap" /></div>
+                <div class="field"><div class="range-line"><label for="density">Obstacle density</label><output id="densityValue" for="density">45%</output></div><input id="density" type="range" min="10" max="90" value="45" aria-label="Obstacle density" /></div>
+              </div>
+              <div class="controls-bottom"><label class="safety-toggle"><input id="guardrails" class="switch" type="checkbox" checked /><span>Enforce simulated safety constraints</span></label><div class="button-row"><button class="btn btn-quiet" id="resetBtn" type="button">Reset</button><button class="btn btn-primary" id="runBtn" type="button">Run simulation <span aria-hidden="true">→</span></button></div></div>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="metricsTitle"><div class="panel-head"><span class="panel-title" id="metricsTitle">Run metrics</span><span class="panel-kicker" id="metricMode">LATEST SIMULATED RUN</span></div>
+            <div class="metric-grid">
+              <div class="metric"><div class="metric-label">Route completion <span>↗</span></div><div class="metric-value mint" id="completionMetric">—<span class="metric-unit"> %</span></div><div class="metric-foot">Reached target in simulation</div></div>
+              <div class="metric"><div class="metric-label">Min. clearance <span>◇</span></div><div class="metric-value blue" id="clearanceMetric">—<span class="metric-unit"> m</span></div><div class="metric-foot">Nearest hazard boundary</div></div>
+              <div class="metric"><div class="metric-label">Path length <span>⌁</span></div><div class="metric-value" id="lengthMetric">—<span class="metric-unit"> m</span></div><div class="metric-foot">Estimated simulated distance</div></div>
+              <div class="metric"><div class="metric-label">Constraint breaches <span>!</span></div><div class="metric-value mint" id="breachMetric">—<span class="metric-unit"> events</span></div><div class="metric-foot">Expected zero for a pass</div></div>
+            </div>
+          </section>
+        </div>
+        <aside class="side-col" aria-label="Safety checks and run history">
+          <section class="panel" aria-labelledby="safetyTitle"><div class="panel-head"><span class="panel-title" id="safetyTitle">Safety envelope</span><span class="panel-kicker">PRE-RUN CHECK</span></div><div class="safety-content">
+            <div class="safety-score"><div class="score-left"><span class="score-title">Constraint monitor</span><span class="score-caption">Simulation policy status</span></div><span class="score-pill" id="safetyPill">ARMED</span></div>
+            <div class="checks" id="checks">
+              <div class="check"><span class="check-label"><i class="check-mark">✓</i> Hardware interface</span><span class="check-state">DISCONNECTED</span></div>
+              <div class="check"><span class="check-label"><i class="check-mark">✓</i> Keep-out boundary</span><span class="check-state">ENFORCED</span></div>
+              <div class="check"><span class="check-label"><i class="check-mark">✓</i> Speed limit</span><span class="check-state" id="speedCheck">0.8 M/S</span></div>
+              <div class="check"><span class="check-label"><i class="check-mark">✓</i> Emergency stop</span><span class="check-state">SIMULATED</span></div>
+            </div>
+            <div class="guardrail-note" id="guardrailNote">Guardrails are active. This sandbox has no actuator, network, or robot-control connection.</div>
+          </div></section>
+          <section class="panel" aria-labelledby="historyTitle"><div class="panel-head"><span class="panel-title" id="historyTitle">Experiment log</span><span class="panel-kicker" id="runCount">0 RUNS</span></div><div class="activity" id="activityList"><div class="empty-message">No experiments yet. Configure a planner and run a simulation.</div></div></section>
+          <section class="panel"><div class="panel-head"><span class="panel-title">Evaluation protocol</span><span class="panel-kicker">RESEARCH NOTE</span></div><div class="safety-content" style="padding-top:12px;color:#96a7aa;font-size:10px;line-height:1.6">A passing simulation is not a deployment guarantee. Validate planner behavior with independent test suites, hardware-in-the-loop checks, and supervised physical trials before real-world use.</div></section>
+        </aside>
+      </div>
+      <footer class="footer-note"><span><strong>MindLatticeAI</strong> · Experimental robotics sandbox interface</span><span>All results are illustrative and generated in-browser.</span></footer>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const scenarioData = {
+        corridor: {caption:"HUMAN-SHARED CORRIDOR · ARENA A-03", arena:"ARENA A-03 · 12 × 8 M SIMULATED", human:[380,80], obstacles:[[210,180],[505,91],[594,226]], restricted:true},
+        restricted: {caption:"RESTRICTED ZONE · ARENA B-07", arena:"ARENA B-07 · 12 × 8 M SIMULATED", human:[535,205], obstacles:[[220,92],[520,110],[575,244]], restricted:true},
+        cluttered: {caption:"DYNAMIC OBSTACLE FIELD · ARENA C-02", arena:"ARENA C-02 · 12 × 8 M SIMULATED", human:[440,85], obstacles:[[188,120],[270,222],[480,105],[555,235],[620,110]], restricted:false}
+      };
+      const plannerData = {
+        astar:{path:"M72 165 C150 165 165 100 235 100 S300 265 400 265 510 165 680 165",alt:"M72 165 C140 165 180 75 270 80 S440 240 680 165",length:14.8,clearance:.82,breaches:0,completion:100},
+        potential:{path:"M72 165 C145 165 160 65 250 65 L300 65 L300 265 L445 265 L500 165 L680 165",alt:"M72 165 C160 165 175 60 290 70 L300 70 L300 265 L445 265 L520 165 L680 165",length:12.6,clearance:.48,breaches:0,completion:100},
+        rrt:{path:"M72 165 L140 98 L214 120 L270 62 L300 62 L300 265 L445 265 L510 243 L570 178 L680 165",alt:"M72 165 L155 235 L245 240 L300 260 L445 260 L510 165 L680 165",length:17.2,clearance:.66,breaches:0,completion:100}
+      };
+      let timer = null, tick = 0, runNumber = 0, running = false;
+      const selectedSpeed = () => Number($("speed").value);
+      const algorithmName = () => $("algorithm").selectedOptions[0].text;
+      function setPathData() {
+        const planner = plannerData[$("algorithm").value];
+        $("routePath").setAttribute("d", planner.path);
+        $("alternatePath").setAttribute("d", planner.alt);
+      }
+      function setScenario(key) {
+        const data = scenarioData[key];
+        $("scenario").value = key;
+        $("scenarioTop").value = key;
+        $("scenarioCaption").textContent = data.caption;
+        $("arenaMeta").textContent = data.arena;
+        $("restrictedArea").style.display = data.restricted ? "" : "none";
+        $("humanMarker").setAttribute("transform", `translate(${data.human[0]} ${data.human[1]})`);
+        const group = $("obstacles");
+        group.replaceChildren(...data.obstacles.map(([x,y], index) => {
+          const shape = document.createElementNS("http://www.w3.org/2000/svg", index % 2 ? "rect" : "circle");
+          shape.setAttribute("class", "obstacle");
+          if (index % 2) { shape.setAttribute("x", x - 24); shape.setAttribute("y", y - 20); shape.setAttribute("width", 48); shape.setAttribute("height", 40); shape.setAttribute("rx", 8); }
+          else { shape.setAttribute("cx", x); shape.setAttribute("cy", y); shape.setAttribute("r", index === 0 ? 22 : 17); }
+          return shape;
+        }));
+      }
+      function setStatus(text, active = false) { $("stateText").textContent = text; $("runState").classList.toggle("running", active); }
+      function setMetric(id, value, unit) { $(id).innerHTML = `${value}<span class="metric-unit"> ${unit}</span>`; }
+      function finishRun() {
+        clearInterval(timer); timer = null; running = false; tick = 0;
+        const planner = plannerData[$("algorithm").value];
+        const density = Number($("density").value);
+        const speed = selectedSpeed() / 10;
+        const guards = $("guardrails").checked;
+        const scenarioFactor = $("scenario").value === "cluttered" ? .82 : $("scenario").value === "restricted" ? .9 : 1;
+        const clearance = Math.max(.18, planner.clearance * scenarioFactor - Math.max(0, density - 45) * .004 - Math.max(0, speed - .6) * .18);
+        const breaches = guards && clearance < .4 ? 1 : 0;
+        const completion = breaches ? 86 : planner.completion;
+        const pass = guards && breaches === 0 && clearance >= .4 && completion === 100;
+        setMetric("completionMetric", completion, "%"); setMetric("clearanceMetric", clearance.toFixed(2), "m"); setMetric("lengthMetric", (planner.length * (1 + (density - 45) / 300)).toFixed(1), "m");
+        setMetric("breachMetric", breaches, "events"); $("breachMetric").className = `metric-value ${breaches ? "amber" : "mint"}`;
+        $("safetyPill").textContent = pass ? "PASS · SIM" : "REVIEW"; $("safetyPill").style.color = pass ? "var(--lime)" : "var(--amber)";
+        $("safetyPill").style.borderColor = pass ? "#485d39" : "#75603a";
+        $("logText").textContent = `${algorithmName()} · ${scenarioData[$("scenario").value].caption.split(" · ")[0]} · ${!guards ? "guardrails disabled: result unverified" : pass ? "constraints held in this simulated run" : "review required: simulated threshold crossed"}`;
+        $("progressText").textContent = pass ? "SIM PASS" : "REVIEW"; $("progressBar").style.width = "100%";
+        setStatus(pass ? "RUN COMPLETE · SIMULATED" : "REVIEW REQUIRED · SIMULATED");
+        $("runBtn").innerHTML = 'Run again <span aria-hidden="true">→</span>';
+        runNumber++; $("runCount").textContent = `${runNumber} ${runNumber === 1 ? "RUN" : "RUNS"}`;
+        const item = document.createElement("div"); item.className = "activity-item";
+        const dot = document.createElement("i"); dot.className = `activity-dot${pass ? "" : " amber"}`;
+        const main = document.createElement("div"); const title = document.createElement("div"); title.className = "activity-main"; title.textContent = `${algorithmName()} · ${pass ? "SIM PASS" : "REVIEW"}`;
+        const detail = document.createElement("div"); detail.className = "activity-detail"; detail.textContent = `${scenarioData[$("scenario").value].caption.split(" · ")[0]} · ${clearance.toFixed(2)} m clearance`;
+        main.append(title, detail); const time = document.createElement("span"); time.className = "activity-time"; time.textContent = `RUN ${String(runNumber).padStart(2,"0")}`;
+        item.append(dot, main, time); if ($("activityList").querySelector(".empty-message")) $("activityList").replaceChildren(); $("activityList").prepend(item);
+      }
+      function startRun() {
+        if (running) return;
+        running = true; setPathData();
+        $("completionMetric").innerHTML = '—<span class="metric-unit"> %</span>'; $("clearanceMetric").innerHTML = '—<span class="metric-unit"> m</span>'; $("lengthMetric").innerHTML = '—<span class="metric-unit"> m</span>'; $("breachMetric").innerHTML = '—<span class="metric-unit"> events</span>'; $("breachMetric").className = "metric-value mint";
+        $("safetyPill").textContent = $("guardrails").checked ? "MONITORING" : "UNGUARDED"; $("logText").textContent = "Running an illustrative browser-based simulation. No hardware commands are sent.";
+        $("runBtn").textContent = "Simulation running…"; $("runBtn").disabled = true; $("resetBtn").disabled = true; $("progressText").textContent = "0%"; setStatus("RUNNING · SIMULATION ONLY", true);
+        const path = $("routePath"); const length = path.getTotalLength(); const duration = Math.max(3200, 7800 - selectedSpeed() * 350); const started = performance.now();
+        timer = setInterval(() => {
+          const elapsed = performance.now() - started; const progress = Math.min(1, elapsed / duration); const point = path.getPointAtLength(length * progress);
+          $("robot").setAttribute("transform", `translate(${point.x} ${point.y})`); $("progressBar").style.width = `${Math.round(progress * 100)}%`;
+          $("progressText").textContent = `${Math.round(progress * 100)}%`; $("tickMeta").textContent = `TICK ${String(Math.round(progress * 240)).padStart(4,"0")}`;
+          if (progress >= 1) { $("runBtn").disabled = false; $("resetBtn").disabled = false; finishRun(); }
+        }, 50);
+      }
+      function reset() {
+        if (timer) clearInterval(timer); timer = null; running = false; tick = 0;
+        $("robot").setAttribute("transform", "translate(72 165)"); $("progressBar").style.width = "0%"; $("progressText").textContent = "IDLE"; $("tickMeta").textContent = "TICK 0000";
+        setMetric("completionMetric", "—", "%"); setMetric("clearanceMetric", "—", "m"); setMetric("lengthMetric", "—", "m"); setMetric("breachMetric", "—", "events"); $("breachMetric").className = "metric-value mint";
+        const guarded = $("guardrails").checked; $("safetyPill").textContent = guarded ? "ARMED" : "UNGUARDED"; $("safetyPill").style.color = guarded ? "var(--lime)" : "var(--amber)"; $("safetyPill").style.borderColor = guarded ? "#485d39" : "#75603a";
+        $("runBtn").disabled = false; $("resetBtn").disabled = false; $("runBtn").innerHTML = 'Run simulation <span aria-hidden="true">→</span>';
+        $("logText").textContent = "Awaiting run configuration. No robot hardware is connected."; setStatus(guarded ? "READY · NO HARDWARE LINK" : "READY · GUARDRAILS DISABLED");
+      }
+      $("scenario").addEventListener("change", event => { setScenario(event.target.value); reset(); });
+      $("scenarioTop").addEventListener("change", event => { setScenario(event.target.value); reset(); });
+      $("algorithm").addEventListener("change", setPathData);
+      $("speed").addEventListener("input", event => { const value = (Number(event.target.value) / 10).toFixed(1); $("speedValue").textContent = `${value} m/s`; $("speedCheck").textContent = `${value} M/S`; });
+      $("density").addEventListener("input", event => { $("densityValue").textContent = `${event.target.value}%`; });
+      $("guardrails").addEventListener("change", event => { $("guardrailNote").textContent = event.target.checked ? "Guardrails are active. This sandbox has no actuator, network, or robot-control connection." : "Guardrails are disabled. Results are not safety-checked and must not be treated as a pass."; $("guardrailNote").style.borderColor = event.target.checked ? "#4e422a" : "#704744"; });
+      $("runBtn").addEventListener("click", startRun); $("resetBtn").addEventListener("click", reset);
+      setPathData(); setScenario("corridor");
+    })();
+  </script>
+</body>
+</html>
