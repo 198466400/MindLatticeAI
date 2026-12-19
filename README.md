@@ -192,6 +192,42 @@ asyncio.run(main())
 
 ---
 
+## ▲ Deploy on Vercel
+
+MindLatticeAI ships with a FastAPI entrypoint (`api.py`) that Vercel runs as a Python Function. The entrypoint is registered in `pyproject.toml` via `tool.vercel.entrypoint = "api:app"`, and Python 3.12 is pinned in `.python-version`.
+
+### Endpoints
+
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/` | API metadata |
+| `GET` | `/health` | Health check |
+| `POST` | `/api/run` | Execute the full cognitive loop |
+
+### Local smoke test
+
+```bash
+pip install -e ".[dev]"
+uvicorn api:app --reload
+```
+
+```python
+import httpx
+
+r = httpx.post("http://localhost:8000/api/run", json={"prompt": "Calculate 21 * 2"})
+print(r.json()["text"])
+```
+
+### Deploy
+
+```bash
+npx vercel@latest
+```
+
+Vercel detects the FastAPI dependency from `requirements.txt`, installs the `mindlatticeai` package itself (also listed in `requirements.txt`), and routes every request to the app. Non-runtime files (`tests/`, `examples/`, `docs/`, `audit/`, `dashboard/`) are excluded from the function bundle via `excludeFiles` in `vercel.json`.
+
+---
+
 ## 🌐 Multi-Provider Support
 
 MindLatticeAI includes built-in, zero-dependency HTTP completion support for all major LLM backends. Simply export your API key:
